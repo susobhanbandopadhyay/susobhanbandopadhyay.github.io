@@ -1,0 +1,156 @@
+/* Change the palette here. The site uses system fonts and no external assets. */
+:root {
+  --paper: #faf9f5;
+  --ink: #182f2b;
+  --muted: #4c5b57;
+  --wine: #873448;
+  --line: #ced3cc;
+  --pine: #153b34;
+  --serif: Georgia, 'Times New Roman', serif;
+  --edge: clamp(1.25rem, 6vw, 6rem);
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 Arial, sans-serif; min-height: 100svh; display: flex; flex-direction: column }
+.wrap { width: min(100% - 2 * var(--edge), 78rem); margin-inline: auto }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .24em }
+a:hover, summary:hover { color: var(--wine) }
+:focus-visible { outline: 3px solid #b96741; outline-offset: 4px }
+[tabindex="-1"]:focus { outline: none }
+svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round }
+h1, h2, h3, p, ul, ol { margin: 0 }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; letter-spacing: -.035em }
+summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .75rem }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font: 400 1.45rem/1 Arial; flex: none }
+details[open] > summary::after { content: "−" }
+
+/* Header and section menu */
+header, footer { display: flex; align-items: center; gap: 2rem }
+header { min-height: 5.25rem; border-bottom: 1px solid var(--line); position: relative; z-index: 1 }
+header a, .actions a { display: inline-flex; gap: .6rem; align-items: center; text-decoration: none }
+.brand { margin-right: auto; font: 1.18rem var(--serif); letter-spacing: -.015em; gap: 1.05rem }
+.monogram { font-size: 2.05rem; letter-spacing: -.14em; line-height: 1; padding-right: .16em }
+.monogram i { color: var(--wine) }
+.brand span + span { border-left: 1px solid var(--line); padding-left: 1rem }
+#menu { position: relative }
+#menu summary { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: .22rem }
+#menu summary svg { width: 1.55rem; height: 1.55rem }
+#menu summary::after { display: none }
+#menu summary:hover, #menu[open] summary { background: #e5ebe6; color: var(--pine) }
+nav { position: absolute; right: 0; top: calc(100% + .45rem); width: 17rem; padding: .5rem; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 1rem 3rem #143b3421; border-radius: .3rem; max-height: calc(100svh - 5rem); overflow: auto }
+nav a { display: block; padding: .65rem .85rem; border-radius: .25rem }
+nav a:hover, nav [aria-current] { color: var(--wine); background: #f2e9e6 }
+.cv { min-height: 2.75rem; font-size: .97rem; font-weight: 500 }
+.cv:hover { text-decoration: underline }
+
+/* Portrait and introduction */
+main { flex: 1; display: flex; flex-direction: column }
+#home:not([hidden]) { flex: 1; display: flex; flex-direction: column }
+.hero { flex: 1; position: relative; display: flex; align-items: center; min-height: clamp(27rem, 57svh, 40rem) }
+.hero img { position: absolute; right: 0; top: 0; width: 58%; height: 100%; object-fit: cover; object-position: 88% 41%; mask-image: linear-gradient(90deg, transparent, #000 54%); filter: saturate(.79) }
+.intro { position: relative; padding-block: clamp(2rem, 4vw, 4rem); width: 61% }
+h1 { font-size: min(5.9vw, 5rem); line-height: 1; margin: 0 0 1.55rem; letter-spacing: -.043em }
+h1 span { display: block }
+.role { color: var(--wine); font: 1.43rem/1.3 var(--serif); margin-bottom: .32rem }
+.affiliation { font-size: 1.06rem; line-height: 1.55; max-width: 88% }
+.bio { font: 1.22rem/1.48 var(--serif); color: #364841; max-width: min(32rem, 82%); margin-top: 1.25rem }
+.actions { display: flex; align-items: center; gap: 1.8rem; margin-top: 1.5rem }
+.actions a { font-size: .96rem; font-weight: 500; min-height: 2.85rem }
+.actions a:hover { text-decoration: underline }
+.primary { padding: 0 1.25rem; color: white; background: var(--pine); border-radius: .18rem }
+.actions .primary:hover { color: white; background: var(--wine); text-decoration: none }
+
+/* News and footer */
+.news { background: var(--pine); color: #fffdf6 }
+.news .wrap { display: grid; grid-template-columns: 26% auto; padding-block: 1.6rem }
+.news h2 { font-size: clamp(2rem, 3.1vw, 3rem); margin: .48rem 0 }
+.news :is(details, p) + :is(details, p) { border-top: 1px solid #ffffff38 }
+.news summary, .news p { display: grid; grid-template-columns: 4.25rem 1fr auto; align-items: baseline; gap: .6rem; padding: .93rem 0; font: 1.25rem/1.36 var(--serif) }
+.news summary:hover { color: #f7d9ae }
+.news b { font-weight: 400; font-style: normal; color: #ffe0c9 }
+.news summary::after { align-self: center; color: #ffd6bf }
+.news time { font: .94rem Arial, sans-serif; color: #cadbd5; letter-spacing: .04em }
+.news ol { margin: 0 1.6rem 1.2rem 4.85rem; padding-left: 1.3rem; color: #f3f3eb }
+.news li + li { margin-top: 1.15rem }
+.news li::marker { color: #c8d9d2; font-size: .9rem }
+.news li strong { color: inherit; font-size: 1.15rem; line-height: 1.35; margin-bottom: .22rem }
+.news li span { display: block; color: #cfdfd9; font-size: 1rem; line-height: 1.45 }
+footer { font-size: .875rem; color: var(--muted); min-height: 3.8rem; justify-content: space-between }
+body:has(#home:not([hidden])) footer a { display: none }
+
+/* Inside sections */
+main > section:not(#home) { width: min(100% - 2 * var(--edge), 54rem); margin: clamp(2.4rem, 6vw, 5.5rem) auto; overflow-wrap: anywhere }
+section:not(#home) h2 { font-size: clamp(2.5rem, 5vw, 4.45rem); margin-bottom: .6em }
+section:not(#home) details { border-top: 1px solid var(--line) }
+section:not(#home) details:last-child { border-bottom: 1px solid var(--line) }
+section:not(#home) summary { padding-block: 1.35rem; font: 1.55rem/1.3 var(--serif) }
+section:not(#home) details[open] > summary { color: var(--wine) }
+section:not(#home) :is(p, address) { max-width: 65ch; font-style: normal; font-size: 1.1rem; margin-bottom: 1.3rem; color: var(--muted) }
+#research li { color: var(--ink); font: 1.5rem/1.35 var(--serif) }
+#research li:last-child { border-bottom: 1px solid var(--line) }
+.emails { display: grid; grid-template-columns: 8rem 1fr; align-items: baseline; gap: .6rem 1rem; padding: 1.5rem 0; margin: 0 0 1.7rem; border-block: 1px solid var(--line) }
+.emails dt { color: var(--muted); font-size: .95rem }
+.emails dd { margin: 0; font: 1.24rem/1.5 var(--serif) }
+section:not(#home) a { color: var(--wine) }
+h3 { margin: 1.5em 0 .4em; font-size: 1.55rem }
+ul { padding: 0; list-style: none; color: var(--muted) }
+ul li { padding: 1.2rem 0; border-top: 1px solid #dce1dc }
+small { color: var(--wine); display: block; font-size: .94rem; font-weight: 600; margin-bottom: .25rem }
+strong { display: block; color: var(--ink); font: 1.3rem/1.32 var(--serif); margin-bottom: .32rem }
+
+/* Narrow screens */
+@media (max-width: 65rem) {
+  :root { --edge: 4vw }
+  .affiliation { max-width: 91%; font-size: 1rem }
+  .bio { font-size: 1.12rem; max-width: 85% }
+  .news .wrap { grid-template-columns: max(12rem, 25%) auto }
+  .news summary, .news p { font-size: 1.14rem }
+}
+@media (max-width: 46rem) {
+  :root { --edge: max(1rem, 5.5vw) }
+  header { min-height: 4.2rem; gap: 1.35rem }
+  .brand span + span { display: none }
+  #menu { position: static }
+  nav { right: 0; top: calc(100% - .25rem); width: min(100%, 19rem) }
+  .cv { font-size: .94rem }
+  .emails { grid-template-columns: 1fr; gap: .1rem }
+  .emails dt:not(:first-child) { margin-top: .7rem }
+  .emails dd { font-size: clamp(1rem, 4.7vw, 1.2rem) }
+  #research li { font-size: 1.25rem }
+  .hero { width: 100%; display: block; min-height: auto }
+  .hero img { position: static; display: block; width: 100%; height: clamp(14rem, 34svh, 22rem); object-position: 80% 35%; mask-image: linear-gradient(#000 64%, transparent) }
+  .intro { width: 100%; margin-top: -1.25rem; padding: 0 var(--edge) 2.15rem }
+  h1 { font-size: min(13vw, 4rem); margin: 0 0 1.2rem }
+  .role { font-size: 1.24rem }
+  .affiliation { font-size: 1rem; max-width: 100% }
+  .bio { margin-top: .95rem; font-size: 1.08rem; max-width: 33rem; line-height: 1.43 }
+  .actions { margin-top: 1.25rem; gap: 1.4rem; flex-wrap: wrap }
+  .actions a { min-height: 2.8rem }
+  .primary { padding-inline: 1rem }
+  .news .wrap { display: block; padding-block: 1.35rem }
+  .news h2 { margin: 0 0 .5rem }
+  .news summary, .news p { grid-template-columns: 3.1rem 1fr auto; font-size: 1.12rem }
+  .news ol { margin-left: 0; margin-right: .25rem }
+  .news summary::after { align-self: start }
+  section:not(#home) summary { font-size: 1.35rem }
+  footer { gap: .75rem; font-size: .8125rem }
+}
+@media (max-width: 23rem) {
+  .actions, header { gap: .85rem }
+  .actions a { font-size: .875rem }
+  .primary { padding-inline: .8rem }
+}
+@media (min-width: 46.01rem) and (max-height: 55rem) {
+  .intro { padding-block: 2.25rem }
+  .hero { min-height: 25rem }
+  .news .wrap { padding-block: 1rem }
+}
+@media (min-width: 46.01rem) and (max-height: 48rem) {
+  header { min-height: 4.5rem }
+  .intro { padding-block: 1.75rem }
+  h1 { font-size: min(5.8vw, 4.25rem); margin-bottom: 1.15rem }
+  .bio { font-size: 1.15rem; margin-top: .95rem }
+  .actions { margin-top: 1.3rem }
+  .news summary, .news p { padding-block: .67rem }
+  footer { min-height: 3rem }
+}
