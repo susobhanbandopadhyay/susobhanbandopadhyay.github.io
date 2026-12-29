@@ -28,10 +28,8 @@ details[open] > summary::after { content: "−" }
 header, footer { display: flex; align-items: center; gap: 2rem }
 header { min-height: 5.25rem; border-bottom: 1px solid var(--line); position: relative; z-index: 1 }
 header a, .actions a { display: inline-flex; gap: .6rem; align-items: center; text-decoration: none }
-.brand { margin-right: auto; font: 1.18rem var(--serif); letter-spacing: -.015em; gap: 1.05rem }
-.monogram { font-size: 2.05rem; letter-spacing: -.14em; line-height: 1; padding-right: .16em }
-.monogram i { color: var(--wine) }
-.brand span + span { border-left: 1px solid var(--line); padding-left: 1rem }
+.brand { margin-right: auto; color: var(--pine); border-radius: 50% }
+.monogram { width: 3.125rem; height: 3.125rem; stroke: none }
 #menu { position: relative }
 #menu summary { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: .22rem }
 #menu summary svg { width: 1.55rem; height: 1.55rem }
@@ -109,7 +107,7 @@ strong { display: block; color: var(--ink); font: 1.3rem/1.32 var(--serif); marg
 @media (max-width: 46rem) {
   :root { --edge: max(1rem, 5.5vw) }
   header { min-height: 4.2rem; gap: 1.35rem }
-  .brand span + span { display: none }
+  .monogram { width: 2.75rem; height: 2.75rem }
   #menu { position: static }
   nav { right: 0; top: calc(100% - .25rem); width: min(100%, 19rem) }
   .cv { font-size: .94rem }
